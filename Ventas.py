@@ -1,6 +1,9 @@
 from Connection import conectar_bd
 
 def registrar_venta(nombre_prenda, talla, precio_soles, cantidad, stock_actual):
+    if precio_soles <= 0 or cantidad <= 0:
+        print("Error: El precio y la cantidad deben ser mayores a cero.")
+        return 0, stock_actual
     if cantidad > stock_actual:
         print("Error: Stock insuficiente para realizar la venta.")
         return 0, stock_actual
@@ -12,7 +15,7 @@ def registrar_venta(nombre_prenda, talla, precio_soles, cantidad, stock_actual):
     return total, nuevo_stock
 
 if __name__ == "__main__":
-    print("=== SISTEMA DE VENTAS DE ROPA v1.0.1 ===")
+    print("=== SISTEMA DE VENTAS DE ROPA v1.0.2 ===")
     con = conectar_bd()
     if con:
         print("Base de datos conectada correctamente.")
