@@ -2,13 +2,218 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Sistema de Ventas de Ropa</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ventas de Ropa - v1.1.0</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: 
+                linear-gradient(rgba(15, 28, 48, 0.78), rgba(27, 54, 93, 0.85)),
+                url('https://unsplash.com') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            width: 100%;
+            max-width: 490px;
+            border-radius: 18px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .header {
+            background: 
+                linear-gradient(rgba(20, 40, 71, 0.82), rgba(20, 40, 71, 0.90)),
+                url('https://unsplash.com') no-repeat center center;
+            background-size: cover;
+            color: #ffffff;
+            padding: 28px 24px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 1.55rem;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+        .badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #ff7b00, #ff5500);
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: bold;
+            padding: 5px 14px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(255, 102, 0, 0.4);
+        }
+        .body {
+            padding: 24px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1b365d;
+            margin-bottom: 6px;
+        }
+        input, select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 9px;
+            font-size: 0.95rem;
+            background: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ff7b00;
+            box-shadow: 0 0 0 3px rgba(255, 123, 0, 0.18);
+        }
+        .row {
+            display: flex;
+            gap: 12px;
+        }
+        .row .form-group {
+            flex: 1;
+        }
+        .btn-soles {
+            width: 100%;
+            background: linear-gradient(90deg, #ff7b00, #ff4d00);
+            color: white;
+            font-size: 1.02rem;
+            font-weight: bold;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(255, 94, 0, 0.4);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .btn-soles:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(255, 94, 0, 0.55);
+        }
+        .resultado {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 10px;
+            background: #ecfdf5;
+            border-left: 5px solid #2e7d32;
+            font-size: 0.92rem;
+            color: #1b365d;
+            display: none;
+            line-height: 1.45;
+        }
+        .error {
+            border-left-color: #c62828;
+            background: #fef2f2;
+            color: #991b1b;
+        }
+    </style>
 </head>
 <body>
-    <h1>Punto de Venta - Tienda de Ropa</h1>
-    <p>Moneda oficial: <strong>SOLES (S/)</strong></p>
-    <button style="background-color: orange; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer;">
-        Registrar Venta en SOLES
-    </button>
+
+<div class="card">
+    <div class="header">
+        <h1>🛍️ Punto de Venta — Boutique & Ropa</h1>
+        <span class="badge">Moneda Oficial: SOLES (S/) • Versión v1.1.0</span>
+    </div>
+    <div class="body">
+        <div class="form-group">
+            <label for="prenda">Prenda de Vestir</label>
+            <input type="text" id="prenda" value="Casaca Jean Clásica" placeholder="Ej. Polo Algodón, Pantalón...">
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label for="talla">Talla</label>
+                <select id="talla">
+                    <option value="S">Talla S</option>
+                    <option value="M" selected>Talla M</option>
+                    <option value="L">Talla L</option>
+                    <option value="XL">Talla XL</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="stock">Stock Disponible</label>
+                <input type="number" id="stock" value="10" readonly style="background:#f1f5f9; font-weight:bold;">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label for="precio">Precio Unitario (S/)</label>
+                <input type="number" id="precio" value="120.00" step="0.50">
+            </div>
+            <div class="form-group">
+                <label for="cantidad">Cantidad</label>
+                <input type="number" id="cantidad" value="2" min="1">
+            </div>
+        </div>
+
+        <button class="btn-soles" onclick="registrarVenta()">
+            💳 Registrar Venta en SOLES (S/)
+        </button>
+
+        <div id="resultado" class="resultado"></div>
+    </div>
+</div>
+
+<script>
+    function registrarVenta() {
+        const prenda = document.getElementById("prenda").value.trim();
+        const talla = document.getElementById("talla").value;
+        const precio = parseFloat(document.getElementById("precio").value);
+        const cantidad = parseInt(document.getElementById("cantidad").value);
+        let stock = parseInt(document.getElementById("stock").value);
+        const caja = document.getElementById("resultado");
+
+        caja.style.display = "block";
+        caja.classList.remove("error");
+
+        if (!prenda || isNaN(precio) || isNaN(cantidad) || precio <= 0 || cantidad <= 0) {
+            caja.classList.add("error");
+            caja.innerHTML = "⚠️ <strong>Error (RFC-002):</strong> El precio y la cantidad deben ser mayores a cero.";
+            return;
+        }
+        if (cantidad > stock) {
+            caja.classList.add("error");
+            caja.innerHTML = "🚫 <strong>Error (RFC-001):</strong> Stock insuficiente para realizar la venta.";
+            return;
+        }
+
+        let total = precio * cantidad;
+        let avisoDesc = "";
+        if (total > 200) {
+            total = total * 0.90;
+            avisoDesc = "<br>🎉 <em>¡Descuento mayorista del 10% aplicado (RFC-003)!</em>";
+        }
+
+        stock -= cantidad;
+        document.getElementById("stock").value = stock;
+
+        caja.innerHTML = `
+            ✅ <strong>Venta Registrada Exitosamente</strong><br>
+            Prenda: ${cantidad}x ${prenda} (Talla ${talla})<br>
+            <strong>Total a pagar: S/ ${total.toFixed(2)}</strong>${avisoDesc}<br>
+            Stock restante en tienda: <strong>${stock} unidades</strong>
+        `;
+    }
+</script>
+
 </body>
 </html>
